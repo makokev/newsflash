@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next"
 
 import { articleCardVariants } from "./card-variants"
 import { formatAbsoluteTime, formatShortTime } from "../utils/format-time"
+import { isToday } from "../utils/is-today"
 
 import type { NormalizedArticle } from "@/features/connectors/types"
 import type { ReactNode } from "react"
@@ -23,12 +24,13 @@ export function ArticleCard({ article, dimmed, actions }: ArticleCardProps) {
 
   const imageError = failedUrl === article.imageUrl
   const hasImage = Boolean(article.imageUrl) && !imageError
+  const publishedToday = isToday(article.publishedAt)
 
   return (
     <article
       // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- WCAG 2.1.1: focusable for keyboard shortcuts
       tabIndex={0}
-      className={articleCardVariants({ hasImage, dimmed: Boolean(dimmed) })}
+      className={articleCardVariants({ hasImage, dimmed: Boolean(dimmed), today: publishedToday })}
     >
       {article.imageUrl && !imageError && (
         // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions

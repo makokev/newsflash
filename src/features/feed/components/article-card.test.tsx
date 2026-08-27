@@ -73,4 +73,22 @@ describe("ArticleCard", () => {
     const article = screen.getByRole("article")
     expect(article.className).toContain("grid-cols-1")
   })
+
+  it("uses a blue background for articles published today", () => {
+    render(<ArticleCard article={makeArticle({ publishedAt: new Date() })} />)
+
+    const article = screen.getByRole("article")
+    expect(article.className).toContain("bg-blue-50")
+    expect(article.className).not.toContain("bg-card")
+  })
+
+  it("uses the default card background for articles from previous days", () => {
+    const yesterday = new Date()
+    yesterday.setDate(yesterday.getDate() - 1)
+    render(<ArticleCard article={makeArticle({ publishedAt: yesterday })} />)
+
+    const article = screen.getByRole("article")
+    expect(article.className).toContain("bg-card")
+    expect(article.className).not.toContain("bg-blue-50")
+  })
 })
